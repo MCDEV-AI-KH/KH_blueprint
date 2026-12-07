@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 生成物（コンパイル結果・プレビュー）
+out/
+*.khb
+!examples/**/*.khb
+
+# 秘密情報
+.env
+*.local.json
+.claude/settings.local.json
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
