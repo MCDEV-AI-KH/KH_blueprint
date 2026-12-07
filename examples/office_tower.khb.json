@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema/khb.schema.json",
+  "khb": 1,
+  "meta": {
+    "id": "kh:example/office_tower",
+    "name": "オフィスタワー（例）",
+    "description": "KHB の例。基準階を部品にして repeat で積む。内装は黒羊毛で埋め、照明のつく部屋を hash でばらつかせる。",
+    "authors": ["Claude Code"],
+    "license": "CC0-1.0",
+    "origin": "original",
+    "tags": ["example", "office", "highrise"],
+    "minecraft": "26.1.2",
+    "created": "2026-12-07"
+  },
+  "params": {
+    "floors": { "type": "int", "default": 12, "min": 1, "max": 40, "description": "基準階の数（ロビーと屋上は別）" },
+    "lights": { "type": "bool", "default": true, "description": "窓の奥の照明" }
+  },
+  "size": [17, "4*floors+8", 11],
+  "ground": 1,
+  "themes": {
+    "default": { "wall": "minecraft:light_gray_concrete", "floor": "minecraft:smooth_stone" },
+    "brick": { "wall": "minecraft:bricks", "floor": "minecraft:stone_bricks" }
+  },
+  "palette": {
+    "B": "minecraft:stone_bricks",
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone"
+  },
+  "notes": [
+    "x 方向 17: 柱（x = 0, 4, 8, 12, 16）の間に幅 3 の窓が 4 つ。z 方向 11。",
+    "y = 0 基礎、y = 1〜5 ロビー（1 階）、y = 6 から基準階（階高 4）、その上に屋上。"
+  ],
+  "components": {
+    "window": {
+      "note": "幅 3・高さ 3 の窓。正面は北（z = 0）。",
+      "size": [3, 3, 1],
+      "palette": { "g": "minecraft:light_blue_stained_glass_pane" },
+      "ops": [
+        { "op": "fill", "from": [0, 0, 0], "to": [2, 2, 0], "block": "g" }
+      ]
+    },
+    "typical_floor": {
+      "note": "基準階 1 つ分。y = 0 が床、y = 1〜3 が壁と窓。",
+      "size": [17, 4, 11],
+      "params": {
+        "floor": { "type": "int", "default": 0, "min": 0, "max": 39, "description": "何階目か（照明のばらつきに使う）" },
+        "lit": { "type": "bool", "default": true }
+      },
+      "ops": [
+        { "op": "fill", "from": [0, 0, 0], "to": [16, 0, 10], "block": "@floor" },
+        { "op": "fill", "from": [0, 1, 0], "to": [16, 3, 10], "block": "@wall", "mode": "walls" },
+        { "op": "fill", "from": [1, 1, 1], "to": [15, 3, 9], "block": "minecraft:black_wool", "note": "内装なし。黒羊毛で埋める" },
+        {
+          "op": "repeat", "var": "u", "count": 4, "step": [4, 0, 0],
+          "ops": [
+            { "op": "use", "component": "window", "at": [1, 1, 0] },
+            { "op": "use", "component": "window", "at": [1, 1, 10], "rotate": 180 },
+            { "op": "fill", "from": [1, 1, 1], "to": [3, 3, 1], "block": "L",
+              "if": "lit && hash(floor, u, 0) % 3 != 0", "note": "北側の部屋の照明（3 部屋に 2 部屋くらい）" },
+            { "op": "fill", "from": [1, 1, 9], "to": [3, 3, 9], "block": "L",
+              "if": "lit && hash(floor, u, 1) % 3 != 0", "note": "南側の部屋の照明" }
+          ]
+        },
+        { "op": "use", "component": "window", "at": [0, 1, 4], "rotate": 90, "note": "西の面の窓" },
+        { "op": "use", "component": "window", "at": [16, 1, 4], "rotate": 270, "note": "東の面の窓" }
+      ]
+    }
+  },
+  "ops": [
+    { "op": "fill", "from": [0, 0, 0], "to": [16, 0, 10], "block": "B", "note": "基礎" },
+    { "op": "fill", "from": [0, 1, 0], "to": [16, 5, 10], "block": "@wall", "mode": "walls", "note": "ロビーの外壁" },
+    { "op": "fill", "from": [1, 1, 1], "to": [15, 5, 9], "block": ".", "note": "ロビーの中を空ける" },
+    { "op": "fill", "from": [1, 1, 1], "to": [15, 1, 9], "block": "@floor" },
+    { "op": "fill", "from": [2, 2, 0], "to": [14, 4, 0], "block": "G", "note": "正面のガラス" },
+    { "op": "set", "at": [8, 2, 0], "block": "minecraft:iron_door[facing=south,half=lower,hinge=left,open=false]" },
+    { "op": "set", "at": [8, 3, 0], "block": "minecraft:iron_door[facing=south,half=upper,hinge=left,open=false]" },
+    { "op": "set", "points": [[4, 5, 5], [8, 5, 5], [12, 5, 5]], "block": "L", "note": "ロビーの天井照明" },
+    {
+      "op": "repeat", "var": "f", "count": "floors", "step": [0, 4, 0],
+      "ops": [
+        { "op": "use", "component": "typical_floor", "at": [0, 6, 0], "args": { "floor": "f", "lit": "lights" } }
+      ]
+    },
+    { "op": "fill", "from": [0, "sy-2", 0], "to": [16, "sy-2", 10], "block": "@floor", "note": "屋上の床" },
+    { "op": "fill", "from": [0, "sy-1", 0], "to": [16, "sy-1", 10], "block": "@wall", "mode": "walls", "note": "屋上の手すり壁" }
+  ],
+  "markers": [
+    { "name": "entrance", "type": "entrance", "pos": [8, 2, 0], "facing": "north" },
+    { "name": "road", "type": "connector:road", "pos": [0, 0, 0], "size": [17, 1, 1], "facing": "north",
+      "data": { "note": "この面を道路に向ける" } },
+    { "name": "roof", "type": "roof", "pos": [1, "sy-1", 1], "size": [15, 1, 9], "facing": "up" }
+  ]
+}

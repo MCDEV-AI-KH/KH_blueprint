@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/khb.schema.json",
+  "khb": 1,
+  "meta": {
+    "id": "kh:example/small_house",
+    "name": "小さな家（例）",
+    "description": "KHB の例。plan（文字の平面図）と repeat で階を積む。",
+    "authors": ["Claude Code"],
+    "license": "CC0-1.0",
+    "origin": "original",
+    "tags": ["example", "residential"],
+    "minecraft": "26.1.2",
+    "created": "2026-12-07"
+  },
+  "params": {
+    "floors": { "type": "int", "default": 2, "min": 1, "max": 3, "description": "階数" }
+  },
+  "size": [9, "4*floors+2", 7],
+  "ground": 1,
+  "themes": {
+    "default": { "wall": "minecraft:white_concrete", "floor": "minecraft:oak_planks" },
+    "brick": { "wall": "minecraft:bricks", "floor": "minecraft:spruce_planks" }
+  },
+  "palette": {
+    "W": "@wall",
+    "F": "@floor",
+    "g": "minecraft:glass_pane",
+    "B": "minecraft:stone_bricks",
+    "R": "minecraft:smooth_stone_slab[type=bottom]"
+  },
+  "notes": [
+    "正面（z = 0）は北。玄関は北の面の真ん中。",
+    "1 つの階は 4 段: 床・壁・窓・壁。最上階の上に屋根の半ブロック。"
+  ],
+  "ops": [
+    { "op": "fill", "from": [0, 0, 0], "to": [8, 0, 6], "block": "B", "note": "基礎（地下 1 段）" },
+    {
+      "op": "repeat", "var": "f", "count": "floors", "step": [0, 4, 0],
+      "ops": [
+        {
+          "op": "plan",
+          "at": [0, 1, 0],
+          "note": "1 つの階。層は下から: 床 → 壁 → 窓 → 壁",
+          "layers": [
+            ["WWWWWWWWW",
+             "WFFFFFFFW",
+             "WFFFFFFFW",
+             "WFFFFFFFW",
+             "WFFFFFFFW",
+             "WFFFFFFFW",
+             "WWWWWWWWW"],
+            ["WWWWWWWWW",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "WWWWWWWWW"],
+            ["WWgWWWgWW",
+             "W.......W",
+             "W.......W",
+             "g.......g",
+             "W.......W",
+             "W.......W",
+             "WWgWWWgWW"],
+            ["WWWWWWWWW",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "W.......W",
+             "WWWWWWWWW"]
+          ]
+        },
+        { "op": "set", "at": [4, 4, 3], "block": "minecraft:lantern[hanging=true]", "note": "天井の照明" }
+      ]
+    },
+    { "op": "fill", "from": [0, "sy-1", 0], "to": [8, "sy-1", 6], "block": "R", "note": "屋根" },
+    { "op": "set", "at": [4, 2, 0], "block": "minecraft:oak_door[facing=south,half=lower,hinge=left,open=false]" },
+    { "op": "set", "at": [4, 3, 0], "block": "minecraft:oak_door[facing=south,half=upper,hinge=left,open=false]" }
+  ],
+  "markers": [
+    { "name": "entrance", "type": "entrance", "pos": [4, 2, 0], "facing": "north" }
+  ]
+}
