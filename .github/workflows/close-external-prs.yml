@@ -1,0 +1,27 @@
+# Organizationメンバー以外からのPRを自動で閉じる。
+# pull_request_target を使うが、PRのコードはチェックアウト・実行しないので安全。
+# 注意: メンバーは Organization の People 画面で所属を「Public」にしておくこと
+#       （非公開だと author_association が MEMBER と判定されない場合がある）。
+name: Close external PRs
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: >-
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+      && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr comment "$PR" --body "ありがとうございます。このリポジトリはメンバーのみPRを受け付けています。不具合や要望はIssueでお知らせください。"
+          gh pr close "$PR"
