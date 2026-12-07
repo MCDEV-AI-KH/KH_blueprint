@@ -16,11 +16,16 @@ tower.khb.json ──(コンパイラ)──▶ tower.khb ──(MOD)──▶ �
        └──(検査ツール・プレビュー)──▶ エラー一覧 / 平面図 PNG
 ```
 
+## AI に建物を作らせる
+
+**[docs/khb-bible.md](docs/khb-bible.md)（KHB バイブル）を丸ごと AI に渡す。** 依頼のひな形・直してもらうときのひな形も入っている。
+
 ## 中身
 
 - [docs/design.md](docs/design.md) … 要件と、形式を決めた理由
 - [docs/spec/source-format.md](docs/spec/source-format.md) … `.khb.json` の仕様
 - [docs/spec/binary-format.md](docs/spec/binary-format.md) … `.khb` の仕様
+- [docs/khb-bible.md](docs/khb-bible.md) … AI に渡す 1 冊（自動生成。元は `docs/khb-bible.src.md`、`python tools/build_bible.py` で作る）
 - [docs/authoring-guide.md](docs/authoring-guide.md) … AI が建物を書くときの手順とチェックリスト
 - [schema/khb.schema.json](schema/khb.schema.json) … JSON Schema
 - [examples/](examples/) … 例

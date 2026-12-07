@@ -102,5 +102,43 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any("derivedFrom" in e for e in rep.errors), rep.errors)
 
 
+class BibleTest(unittest.TestCase):
+    """docs/khb-bible.md が最新で、中の JSON がそのまま検査を通ること"""
+
+    def test_bible_is_up_to_date(self):
+        import build_bible
+        self.assertEqual((ROOT / "docs" / "khb-bible.md").read_text(encoding="utf-8"), build_bible.build(),
+                         "python tools/build_bible.py を実行する")
+
+    def test_bible_examples_pass(self):
+        import re
+        text = (ROOT / "docs" / "khb-bible.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"```json khb\n(.*?)\n```", text, re.S)
+        self.assertGreaterEqual(len(blocks), 2)
+        for b in blocks:
+            with tempfile.TemporaryDirectory() as d:
+                p = Path(d) / "t.khb.json"
+                p.write_text(b, encoding="utf-8")
+                rep = khb_check.check_file(p)
+                self.assertEqual(rep.errors, [])
+
+    def test_bible_snippets_are_json(self):
+        import re
+        text = (ROOT / "docs" / "khb-bible.md").read_text(encoding="utf-8")
+        for b in re.findall(r"```json\n(.*?)\n```", text, re.S):
+            if "..." in b:
+                continue  # 説明用の省略がある断片
+            try:
+                json.loads(b)
+            except json.JSONDecodeError:
+                # 「キー: 値」の断片（"palette": {...} など）は {} で包めば JSON になること
+                try:
+                    json.loads("{" + b + "}")
+                except json.JSONDecodeError:
+                    # 複数行の op（1 行に 1 つ）
+                    for line in b.splitlines():
+                        json.loads(line)
+
+
 if __name__ == "__main__":
     unittest.main()

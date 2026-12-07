@@ -2,6 +2,8 @@
 
 KHB のソース形式 `.khb.json` で建物を作るときの手順とコツ。仕様は [spec/source-format.md](spec/source-format.md)。
 
+**AI に渡すときは [khb-bible.md](khb-bible.md)（バイブル）を使う。** ここはその背景（人と Claude Code 向けの作業手順）。
+
 ## 手順
 
 1. **設計メモを書く**（`buildings/<名前>/design.md` など）。概念 → 配置 → 断面 → 平面 → 詳細の順に決める
