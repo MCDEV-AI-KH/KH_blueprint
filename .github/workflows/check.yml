@@ -22,5 +22,7 @@ jobs:
         run: python -c "import json, jsonschema; jsonschema.Draft202012Validator.check_schema(json.load(open('schema/khb.schema.json', encoding='utf-8')))"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Bible is up to date
+        run: python tools/build_bible.py --check
       - name: Check examples
         run: python tools/khb_check.py examples/*.khb.json
