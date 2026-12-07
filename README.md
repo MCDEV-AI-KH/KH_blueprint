@@ -18,7 +18,7 @@ tower.khb.json ──(コンパイラ)──▶ tower.khb ──(MOD)──▶ �
 
 ## AI に建物を作らせる
 
-**[docs/khb-bible.md](docs/khb-bible.md)（KHB バイブル）を丸ごと AI に渡す。** 依頼のひな形・直してもらうときのひな形も入っている。
+**[docs/khb-bible.md](docs/khb-bible.md)（KHB バイブル）を丸ごと AI に渡す。** 依頼のひな形・直してもらうときのひな形も入っている。良い建物にするためのノウハウは [docs/building-playbook.md](docs/building-playbook.md)（建物づくりの手引き）にあるので、一緒に渡す。
 
 ## 中身
 
@@ -27,6 +27,7 @@ tower.khb.json ──(コンパイラ)──▶ tower.khb ──(MOD)──▶ �
 - [docs/spec/binary-format.md](docs/spec/binary-format.md) … `.khb` の仕様
 - [docs/khb-bible.md](docs/khb-bible.md) … AI に渡す 1 冊（自動生成。元は `docs/khb-bible.src.md`、`python tools/build_bible.py` で作る）
 - [docs/authoring-guide.md](docs/authoring-guide.md) … AI が建物を書くときの手順とチェックリスト
+- [docs/building-playbook.md](docs/building-playbook.md) … 建物づくりの手引き（寸法・内装・外観・確認のノウハウと、良いプロンプトのひな形）。バイブルと一緒に AI に渡す
 - [schema/khb.schema.json](schema/khb.schema.json) … JSON Schema
 - [examples/](examples/) … 例
 - [tools/khb_check.py](tools/khb_check.py) … 検査ツール（[tools/khb_expr.py](tools/khb_expr.py) は式の計算。コンパイラと共用）

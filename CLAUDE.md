@@ -6,7 +6,8 @@ MOD 本体ではない（将来、KHB を読み込んで配置する MOD は別�
 ## 最初に読むもの
 
 - 形式の仕様: [docs/spec/source-format.md](docs/spec/source-format.md)（`.khb.json`）、[docs/spec/binary-format.md](docs/spec/binary-format.md)（`.khb`）
-- 建物を書くとき: **[docs/khb-bible.md](docs/khb-bible.md)**（AI 向けの 1 冊）と [docs/authoring-guide.md](docs/authoring-guide.md)
+- 建物を書くとき: **[docs/khb-bible.md](docs/khb-bible.md)**（AI 向けの 1 冊）、[docs/building-playbook.md](docs/building-playbook.md)（建物づくりの手引き: 寸法・内装・外観・確認のノウハウ）、[docs/authoring-guide.md](docs/authoring-guide.md)
+- 新しいノウハウや指摘が分かったら、手引き（building-playbook.md）に足す
 - なぜこの形にしたか: [docs/design.md](docs/design.md)
 - 開発ルール（ブランチ・コミット・PR・マージ）: DevDocuments の `rules/`。**マージはゆうか堀場。Claude は `gh pr merge` を実行しない。**
 
