@@ -1,0 +1,6 @@
+# 取得したデータ・作ったデータ（大きい。manifest.json から取り直せる）
+data/plateau/raw/
+data/plateau/buildings.jsonl
+out/
+*.mca.tmp
+__pycache__/

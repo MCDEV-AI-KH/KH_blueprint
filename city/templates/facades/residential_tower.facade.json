@@ -1,0 +1,111 @@
+{
+ "facade": 1,
+ "meta": {
+  "id": "kh:facade/residential_tower",
+  "name": "タワーマンション（白いバルコニーの帯と黒いスリット）",
+  "description": "60m以上の共同住宅。藍の杜タワーの外観の考え方（白い腰壁の帯・灰色ガラス・黒い縦スリット）を、内装なしの実寸の階高（3m）で使う。",
+  "authors": [
+   "Claude Code"
+  ],
+  "license": "CC0-1.0",
+  "origin": "original",
+  "minecraft": "26.1.2",
+  "created": "2026-12-08"
+ },
+ "match": {
+  "usage": [
+   "412",
+   "414"
+  ],
+  "min_h": 60,
+  "priority": 30
+ },
+ "floor_h": 3,
+ "bay": 8,
+ "palette": {
+  "X": {
+   "block": "minecraft:black_concrete"
+  },
+  "g": {
+   "block": "@glass",
+   "window": true,
+   "recess": true
+  },
+  "W": {
+   "block": "@rail"
+  },
+  "b": {
+   "block": "@base"
+  },
+  "P": {
+   "block": "minecraft:smooth_quartz"
+  },
+  "G": {
+   "block": "minecraft:light_gray_stained_glass",
+   "window": true,
+   "recess": true
+  }
+ },
+ "zones": [
+  {
+   "name": "基壇",
+   "floors": 2,
+   "floor_h": 5,
+   "rows": [
+    "bbbbbbbb",
+    "PGGGPGGG",
+    "PGGGPGGG",
+    "PGGGPGGG",
+    "PGGGPGGG"
+   ]
+  },
+  {
+   "name": "住戸階",
+   "floors": "*",
+   "rows": [
+    "Xggggggg",
+    "Xggggggg",
+    "XWWWWWWW"
+   ]
+  },
+  {
+   "name": "最上階",
+   "floors": 2,
+   "from_top": true,
+   "rows": [
+    "XXXXXXXX",
+    "Xggggggg",
+    "Xggggggg"
+   ]
+  }
+ ],
+ "parapet": {
+  "h": 2,
+  "block": "minecraft:black_concrete"
+ },
+ "roof": "minecraft:light_gray_concrete",
+ "roof_items": "hvac",
+ "corner": "minecraft:black_concrete",
+ "themes": {
+  "default": {
+   "glass": "minecraft:gray_stained_glass",
+   "rail": "minecraft:white_concrete",
+   "base": "minecraft:brown_concrete"
+  },
+  "light": {
+   "glass": "minecraft:light_gray_stained_glass",
+   "rail": "minecraft:white_concrete",
+   "base": "minecraft:gray_concrete"
+  },
+  "warm": {
+   "glass": "minecraft:brown_stained_glass",
+   "rail": "minecraft:smooth_sandstone",
+   "base": "minecraft:brown_terracotta"
+  }
+ },
+ "interior": {
+  "lit_ratio": 0.35,
+  "lit": "minecraft:glowstone",
+  "dark": "minecraft:black_wool"
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "_doc": "臨海副都心ワールドの座標と地形の設定。tools/coords.py がこのファイルを読む。値を変えたら docs/world-setup.md も直す。",
+  "minecraft": "26.1.2",
+  "crs": {
+    "epsg": 6677,
+    "name": "JGD2011 / 平面直角座標系 第IX系",
+    "origin_x_m": -7168,
+    "origin_y_m": -37888,
+    "_origin_note": "大門・浜松町付近を 512m 単位に丸めた点。ワールドの (0, 0) がここ。",
+    "block_m": 1.0,
+    "world_x": "E - origin_x_m  (東が +X)",
+    "world_z": "origin_y_m - N  (南が +Z、北がマイナス)"
+  },
+  "terrain": {
+    "_doc": "超平坦ワールド。ゆうさん指定（2026-12-08）: 岩盤1・砂利1・水20。",
+    "world_type": "flat",
+    "flat_preset": "minecraft:bedrock,minecraft:gravel,20*minecraft:water;minecraft:plains",
+    "min_y": -64,
+    "max_y": 319,
+    "layers": [
+      {"block": "minecraft:bedrock", "from_y": -64, "to_y": -64},
+      {"block": "minecraft:gravel",  "from_y": -63, "to_y": -63},
+      {"block": "minecraft:water",   "from_y": -62, "to_y": -43}
+    ],
+    "sea_top_block_y": -43,
+    "tp0_y": -42,
+    "_tp0_note": "東京湾平均海面 T.P.0m = 水面 = ブロック Y-42 の下面。標高 h[m] の地面の一番上のブロックは Y = tp0_y - 1 + round(h)。",
+    "land_fill": "minecraft:stone",
+    "land_top": "minecraft:smooth_stone",
+    "_land_note": "陸地は海底（Y-63 の砂利の上）から地表まで land_fill で埋め、水を残さない。"
+  },
+  "regions": {"region_size": 512, "chunk_size": 16, "section_height": 16},
+  "limits": {
+    "max_height_above_sea_m": 361,
+    "max_depth_below_sea_m": 20,
+    "_note": "海抜 361m を超える建物は Y319 で切れる。地下は Y-63（砂利）まで。"
+  }
+}

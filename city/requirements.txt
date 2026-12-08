@@ -1,0 +1,6 @@
+# city/ のツールに必要なもの（Python 3.10 以上）
+numpy>=1.24
+shapely>=2.0
+pyproj>=3.5
+nbtlib>=2.0
+pillow>=10.0
