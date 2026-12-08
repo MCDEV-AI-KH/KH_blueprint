@@ -8,7 +8,7 @@
 |---|---|---|
 | 1. 座標 | 済み。島国型の地形（海面 Y-42）に合わせた。検算テストあり | `config/world.json`, `tools/coords.py`, `tests/test_coords.py` |
 | 2. PLATEAU 取得 | **スクリプトのみ**。クラウド環境から配信元に届かなかった（403） | `tools/fetch_plateau.py`, `tools/plateau_extract.py` |
-| 3. 外装の型 | 8種類×色違い3〜5。品質基準の文書 | `templates/facades/`, `docs/facade-standard.md` |
+| 3. 外装の型 | 8種類×色違い3〜6。ゆうさんの写真3枚から地域ごとの色の割合を決めた（内陸・湾岸・芝浦） | `templates/facades/`, `docs/facade-standard.md` |
 | 4. ブロックに変換 | 済み。LOD1 の形＋LOD2 の屋根の高さ、凹ませた窓、夜の明かり、パラペット、屋上設備 | `tools/voxelize.py` |
 | 5. 試し配置 | **仮のワールドでのみ確認**（自作の架空の建物 8 棟を書き込み、読み戻して照合 OK） | `tools/write_world.py`, `tools/anvil.py`, `tests/test_pipeline.py`, `docs/images/` |
 

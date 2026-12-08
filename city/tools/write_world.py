@@ -30,6 +30,7 @@ sys.path.insert(0, str(CITY / "tools"))
 import anvil  # noqa: E402
 import coords  # noqa: E402
 import voxelize  # noqa: E402
+import color_mix  # noqa: E402
 
 
 def region_dir(world: Path) -> Path:
@@ -181,6 +182,7 @@ def main():
     ap.add_argument("--chome", help="丁目ID（カンマ区切り）。data/chome_plan.json の id")
     ap.add_argument("--gml", nargs="*", help="CityGML を直接読む（試験用）")
     ap.add_argument("--land-box", nargs=4, type=float, metavar=("X1", "Z1", "X2", "Z2"), help="--gml のときに陸地にする範囲")
+    ap.add_argument("--area", default="inland", choices=["inland", "bay", "shiba"], help="--gml のときの地域（色の目標）")
     ap.add_argument("--no-land", action="store_true", help="陸地を埋めない")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
@@ -199,9 +201,10 @@ def main():
                 n = add_land(ed, g, tp)
                 print(f"陸地 {cid}: {n:,} マス、地表 標高 {tp:.1f}m（Y={coords.tp_to_top_y(tp)}）")
     elif a.gml:
+        # 試験データは地域を --area で指定
         import plateau_extract
         for g in a.gml:
-            recs += list(plateau_extract.iter_buildings(g))
+            recs += [dict(r, area=a.area) for r in plateau_extract.iter_buildings(g)]
         label = "gml"
         if a.land_box and not a.no_land:
             from shapely.geometry import box
@@ -212,12 +215,17 @@ def main():
     if not a.dry_run:
         check_closed(a.world, a.force)
     report = []
+    voxes = []
     for r in recs:
         v = voxelize.build(r)
         add_vox(ed, v)
+        voxes.append(v)
         report.append({"id": r["id"], "template": v.template, "theme": v.theme, "origin": v.origin,
                        "size_xyz": [int(v.blocks.shape[2]), int(v.blocks.shape[0]), int(v.blocks.shape[1])]})
     print(f"建物 {len(recs)} 棟")
+    if voxes:
+        areas = [voxelize.area_of(r) for r in recs]
+        color_mix.report(voxes, max(set(areas), key=areas.count))
     apply(a.world, ed, label, a.dry_run)
     if a.report:
         a.report.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=int), encoding="utf-8")

@@ -118,11 +118,46 @@
    "fin": "minecraft:iron_block",
    "band": "minecraft:smooth_stone",
    "spandrel": "minecraft:light_gray_concrete"
+  },
+  "blue_grid": {
+   "glass": "minecraft:light_blue_stained_glass",
+   "fin": "minecraft:white_concrete",
+   "band": "minecraft:white_concrete",
+   "spandrel": "minecraft:light_blue_stained_glass",
+   "char:P": {
+    "block": "minecraft:polished_andesite"
+   },
+   "char:M": {
+    "block": "minecraft:polished_andesite"
+   }
   }
  },
  "interior": {
   "lit_ratio": 0.45,
   "lit": "minecraft:sea_lantern",
   "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "default": 3,
+  "silver": 2.5,
+  "dark": 1.5,
+  "cyan": 0.5,
+  "blue_grid": 2
+ },
+ "area_weights": {
+  "bay": {
+   "default": 3,
+   "silver": 3,
+   "dark": 1,
+   "cyan": 0.5,
+   "blue_grid": 2
+  },
+  "shiba": {
+   "blue_grid": 4,
+   "default": 2,
+   "silver": 1,
+   "dark": 1,
+   "cyan": 0.5
+  }
  }
 }

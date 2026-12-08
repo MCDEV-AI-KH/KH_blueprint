@@ -94,5 +94,10 @@
   "lit_ratio": 0.2,
   "lit": "minecraft:glowstone",
   "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "default": 2,
+  "white": 3,
+  "cyan": 0.5
  }
 }

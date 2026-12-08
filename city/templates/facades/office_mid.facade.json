@@ -91,7 +91,7 @@
  "corner": "@pillar",
  "themes": {
   "default": {
-   "wall": "minecraft:light_gray_concrete",
+   "wall": "minecraft:smooth_stone",
    "pillar": "minecraft:white_concrete",
    "glass": "minecraft:light_blue_stained_glass",
    "band": "minecraft:gray_concrete"
@@ -113,11 +113,49 @@
    "pillar": "minecraft:quartz_block",
    "glass": "minecraft:cyan_stained_glass",
    "band": "minecraft:light_gray_concrete"
+  },
+  "charcoal": {
+   "wall": "minecraft:gray_concrete",
+   "pillar": "minecraft:black_concrete",
+   "glass": "minecraft:gray_stained_glass",
+   "band": "minecraft:black_concrete"
+  },
+  "glass_box": {
+   "wall": "minecraft:light_blue_stained_glass",
+   "pillar": "minecraft:white_concrete",
+   "glass": "minecraft:light_blue_stained_glass",
+   "band": "minecraft:polished_andesite"
   }
  },
  "interior": {
   "lit_ratio": 0.4,
   "lit": "minecraft:glowstone",
   "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "white": 4,
+  "default": 2.5,
+  "stone": 1.5,
+  "charcoal": 1,
+  "brick": 1,
+  "glass_box": 1
+ },
+ "area_weights": {
+  "bay": {
+   "white": 4,
+   "default": 2,
+   "stone": 0.5,
+   "charcoal": 1,
+   "brick": 0,
+   "glass_box": 1.5
+  },
+  "shiba": {
+   "glass_box": 3,
+   "white": 3,
+   "default": 2,
+   "charcoal": 1,
+   "stone": 1,
+   "brick": 0.5
+  }
  }
 }

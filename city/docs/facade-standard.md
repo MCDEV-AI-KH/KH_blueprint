@@ -58,16 +58,33 @@
 
 | 型 | 対象 | 色違い |
 |---|---|---|
-| office_tower | 業務・商業 100m以上 | default / cyan / dark / silver |
-| office_mid | 業務・商業 20〜100m | default / brick / stone / white |
-| residential_tower | 共同住宅 60m以上（藍の杜タワーの白い帯と黒いスリット） | default / light / warm |
-| apartment_mid | 共同住宅 10〜60m | default / white / tile / gray |
+| office_tower | 業務・商業 100m以上 | default / cyan / dark / silver / blue_grid |
+| office_mid | 業務・商業 20〜100m | default / brick / stone / white / charcoal / glass_box |
+| residential_tower | 共同住宅 60m以上（藍の杜タワーの白い帯とスリット） | default / light / warm / white_frame / blue_glass / dark_glass |
+| apartment_mid | 共同住宅 10〜60m | default / white / tile / gray / charcoal / blue_glass |
 | shop_low | 商業・店舗 20m未満 | default / blue / yellow / green / orange |
 | warehouse | 倉庫・工場・供給処理 | default / white / cyan |
-| house | 住宅 12m未満 | default / beige / dark / white |
+| house | 住宅 12m未満 | default / beige / dark / white / gray |
 | generic | その他 | default / white / sand |
 
-## 5. まだできていないこと
+## 5. 街の色の割合（写真から）
+
+ゆうさんが撮った写真 3 枚（2026-12-08）の **全体の色合い** から、外壁に見える面の色の系統の目標を決めた。写真は色の参考だけに使い、形・高さ・位置はデータ（PLATEAU）を優先する。写真そのものはリポジトリに入れない。
+
+| 地域 | 計画の区分 | 写真から読んだこと | 目標（白・灰・ガラス・ベージュ・れんが・濃色） |
+|---|---|---|---|
+| inland（内陸） | D・E ほか | 三田から見た街並み。白〜明るい灰が大半、ベージュと茶れんがが少し、濃い灰の中層、超高層は青灰のガラス | 42・16・14・12・8・8 % |
+| bay（湾岸の住宅） | A・B・C・G | 晴海をレインボーブリッジから。白いバルコニーの帯と白い枠、灰〜青のガラス。ベージュ・れんがはほぼ無い | 50・15・25・3・0・7 % |
+| shiba（芝浦・海岸のオフィス） | F | 芝の橋から北向き。青く映るガラスのカーテンウォールに細い白い格子、灰色の石の基壇 | 20・20・45・5・3・7 % |
+
+- 設定: `config/world.json` の `color_mix`（目標と、計画の区分 → 地域）
+- 型の色違いの出やすさ: `theme_weights`（既定）と `area_weights.<地域>`（地域ごと）
+- 色違いは `"char:X"` で文字ごと差し替えられる（例: 湾岸の白い枠のタワーは、窓の上の行を白い床の縁にする）
+- 数え方: `tools/color_mix.py`。`write_world.py` が置くたびに、東西南北から水平に見て最初に当たるブロックを系統ごとに数え、目標と ±8% 以上ずれた系統に印を付ける。ずれたら重みを直す
+
+![写真の色合いを入れた色違い（左から芝浦の青い格子、湾岸の白い枠、芝浦のガラスの中層、湾岸の白い中層）](images/sample_photo_themes.png)
+
+## 6. まだできていないこと
 
 - 斜めの壁は階段状になり、窓の割りが乱れる（壁の向きに沿った座標で割るのが次の改良）
 - LOD2 の屋根は面ごとの高さだけ使っている（勾配屋根は段々になる）

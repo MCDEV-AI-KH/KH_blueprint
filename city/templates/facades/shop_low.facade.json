@@ -75,12 +75,12 @@
  "themes": {
   "default": {
    "sign": "minecraft:red_concrete",
-   "wall": "minecraft:light_gray_concrete",
+   "wall": "minecraft:white_concrete",
    "glass": "minecraft:gray_stained_glass"
   },
   "blue": {
    "sign": "minecraft:blue_concrete",
-   "wall": "minecraft:white_concrete",
+   "wall": "minecraft:smooth_stone",
    "glass": "minecraft:light_gray_stained_glass"
   },
   "yellow": {
@@ -95,7 +95,7 @@
   },
   "orange": {
    "sign": "minecraft:orange_concrete",
-   "wall": "minecraft:light_gray_terracotta",
+   "wall": "minecraft:white_concrete",
    "glass": "minecraft:gray_stained_glass"
   }
  },
@@ -103,5 +103,12 @@
   "lit_ratio": 0.5,
   "lit": "minecraft:glowstone",
   "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "default": 2,
+  "blue": 2,
+  "yellow": 1,
+  "green": 1,
+  "orange": 1
  }
 }

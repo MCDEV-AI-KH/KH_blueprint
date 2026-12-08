@@ -91,7 +91,7 @@
    "band": "minecraft:gray_concrete"
   },
   "tile": {
-   "wall": "minecraft:brown_terracotta",
+   "wall": "minecraft:bricks",
    "rail": "minecraft:white_terracotta",
    "glass": "minecraft:gray_stained_glass",
    "band": "minecraft:dark_oak_planks"
@@ -101,11 +101,41 @@
    "rail": "minecraft:white_concrete",
    "glass": "minecraft:cyan_stained_glass",
    "band": "minecraft:gray_concrete"
+  },
+  "charcoal": {
+   "wall": "minecraft:gray_concrete",
+   "rail": "minecraft:light_gray_concrete",
+   "glass": "minecraft:black_stained_glass",
+   "band": "minecraft:black_concrete"
+  },
+  "blue_glass": {
+   "wall": "minecraft:white_concrete",
+   "rail": "minecraft:white_concrete",
+   "glass": "minecraft:light_blue_stained_glass",
+   "band": "minecraft:light_gray_concrete"
   }
  },
  "interior": {
   "lit_ratio": 0.3,
   "lit": "minecraft:glowstone",
   "dark": "minecraft:black_wool"
+ },
+ "theme_weights": {
+  "white": 5,
+  "default": 2,
+  "gray": 1.5,
+  "charcoal": 1.5,
+  "tile": 1,
+  "blue_glass": 1
+ },
+ "area_weights": {
+  "bay": {
+   "white": 5,
+   "blue_glass": 3,
+   "gray": 2,
+   "charcoal": 1,
+   "default": 0.5,
+   "tile": 0
+  }
  }
 }

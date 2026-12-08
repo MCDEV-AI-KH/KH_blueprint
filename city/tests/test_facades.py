@@ -29,7 +29,7 @@ def test_templates():
         for k in refs:
             assert k in t["themes"]["default"], (p.name, k)
         bad = ("pane", "fence", "iron_bars", "_wall", "chest", "sign", "bed")
-        blocks = [v["block"] for v in t["palette"].values()] + [b for th in t["themes"].values() for b in th.values()]
+        blocks = [v["block"] for v in t["palette"].values()] + [b if isinstance(b, str) else b["block"] for th in t["themes"].values() for b in th.values()]
         for b in blocks:
             assert b.startswith("@") or not any(x in b for x in bad), (p.name, b)
         print("ok", p.name)

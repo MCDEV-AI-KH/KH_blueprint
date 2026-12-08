@@ -57,6 +57,23 @@ def choose(rec):
     return load_templates()[-1]
 
 
+@lru_cache(maxsize=1)
+def _chome_grp():
+    p = CITY / "data/chome_plan.json"
+    return {u["id"]: u.get("grp") for u in json.loads(p.read_text(encoding="utf-8"))["units"]}
+
+
+def area_of(rec) -> str:
+    """建物の地域（色の目標と色違いの重みを切り替える）。inland = 内陸、bay = 湾岸の住宅、shiba = 芝浦・海岸のオフィス。"""
+    if rec.get("area"):
+        return rec["area"]
+    grp = _chome_grp().get(rec.get("chome"))
+    for area, grps in coords.config()["color_mix"]["areas"].items():
+        if grp in grps:
+            return area
+    return "inland"
+
+
 def _resolve(t, theme, name):
     if isinstance(name, str) and name.startswith("@"):
         k = name[1:]
@@ -125,8 +142,12 @@ def build(rec, template=None, theme_name=None) -> Vox:
 
     t = template or choose(rec)
     seed = rec.get("id", "")
-    tnames = sorted(t["themes"])
-    theme_name = theme_name or tnames[_h(seed, "theme") % len(tnames)]
+    if not theme_name:
+        tnames = sorted(t["themes"])
+        w = t.get("area_weights", {}).get(area_of(rec)) or t.get("theme_weights", {})
+        ws = np.cumsum([float(w.get(n, 1)) for n in tnames])
+        r = (_h(seed, "theme") % 100000) / 100000 * ws[-1]
+        theme_name = tnames[int(np.searchsorted(ws, r, side="right"))]
     theme = t["themes"][theme_name]
 
     polys = [Polygon(p["outer"], p.get("holes") or []) for p in rec["footprint"]]
@@ -166,7 +187,9 @@ def build(rec, template=None, theme_name=None) -> Vox:
     extra = ph + 3  # パラペットと屋上の設備
     vox = Vox((x0, gy, z0), np.zeros((H + extra, nz, nx), np.uint16), template=t["meta"]["id"], theme=theme_name)
     AIR = 1
-    pal = {c: dict(v, block=_resolve(t, theme, v["block"])) for c, v in t["palette"].items()}
+    # 色違いが "char:X" で文字ごと差し替えることがある（例: 湾岸の白い枠のタワーは上の行を白い床の縁にする）
+    pal = {c: dict(theme.get("char:" + c, v)) for c, v in t["palette"].items()}
+    pal = {c: dict(v, block=_resolve(t, theme, v["block"])) for c, v in pal.items()}
     corner_b = vox.idx(_resolve(t, theme, t.get("corner"))) if t.get("corner") else None
     lit_b = vox.idx(t["interior"]["lit"]); dark_b = vox.idx(t["interior"]["dark"])
     ratio = t["interior"]["lit_ratio"]
