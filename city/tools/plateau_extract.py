@@ -69,7 +69,8 @@ def _text(el, path):
 def _num(s):
     try:
         v = float(s)
-        return None if v <= -9999 else v
+        # PLATEAU は「不明」を 9999（や -9999）で書く。階数 9999 を本物と数えないよう None にする
+        return None if abs(v) >= 9999 else v
     except (TypeError, ValueError):
         return None
 
