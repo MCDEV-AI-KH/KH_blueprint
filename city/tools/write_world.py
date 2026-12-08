@@ -138,9 +138,14 @@ def apply(world: Path, ed: Edits, label: str, dry: bool):
             ce.commit()
             reg.put(lx, lz, nbt)
         reg.save(p)
-    # 読み戻して照合
+    # 読み戻して照合。同じマスに後から書いたもの（陸地の上に建物の空気など）があれば、最後の値と比べる
     bad = 0
-    for x, y, z, st in checks[:: max(1, len(checks) // 200)]:
+    for x, y, z, _ in checks[:: max(1, len(checks) // 200)]:
+        st = None
+        for px, py, pz, sts in ed.by_chunk[(x >> 4, z >> 4)]:
+            hit = np.flatnonzero((px == (x & 15)) & (py == y) & (pz == (z & 15)))
+            if len(hit):
+                st = sts[hit[-1]]
         reg = anvil.Region(rd / f"r.{x >> 9}.{z >> 9}.mca")
         got = anvil.ChunkEdit(reg.get((x >> 4) & 31, (z >> 4) & 31)).get(x & 15, y, z & 15)
         if got != anvil.state_key(anvil.state_entry(st)):
