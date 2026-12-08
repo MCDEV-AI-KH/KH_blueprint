@@ -65,5 +65,5 @@ for bid, use, pts, h, steps in B:
     out.append('</bldg:Building></core:cityObjectMember>')
 out.append('</core:CityModel>')
 p = CITY / "tests/fixtures/sample_bldg.gml"
-p.write_text("\n".join(out), encoding="utf-8")
+p.write_text("\n".join(out), encoding="utf-8", newline="\n")  # Windows でも LF（git の差分を出さない）
 print(p)

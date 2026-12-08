@@ -1,4 +1,4 @@
-# city/ のツールに必要なもの（Python 3.10 以上）
+# Requirements for the city/ tools (Python 3.10+). Keep this file ASCII: pip on Windows reads it as cp932.
 numpy>=1.24
 shapely>=2.0
 pyproj>=3.5
