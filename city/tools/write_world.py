@@ -193,7 +193,8 @@ def main():
     if a.chome:
         ids = a.chome.split(",")
         recs = list(load_buildings(set(ids)))
-        label = "chome-" + "-".join(ids)
+        # 退避フォルダ名が Windows のパス長の上限を超えないよう、丁目が多いときは最初と最後だけにする
+        label = "chome-" + (ids[0] if len(ids) == 1 else f"{ids[0]}-to-{ids[-1]}-{len(ids)}")
         if not a.no_land:
             for cid, g in chome_geoms(set(ids)).items():
                 gs = [r["ground_tp"] for r in recs if r.get("chome") == cid and r.get("ground_tp") is not None]
