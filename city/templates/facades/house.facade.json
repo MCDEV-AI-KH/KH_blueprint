@@ -1,0 +1,101 @@
+{
+ "facade": 1,
+ "meta": {
+  "id": "kh:facade/house",
+  "name": "戸建て・小さな建物",
+  "description": "住宅と低い建物。窓のある壁と色のついた屋根。",
+  "authors": [
+   "Claude Code"
+  ],
+  "license": "CC0-1.0",
+  "origin": "original",
+  "minecraft": "26.1.2",
+  "created": "2026-12-08"
+ },
+ "match": {
+  "usage": [
+   "411",
+   "413",
+   "412"
+  ],
+  "max_h": 12,
+  "priority": 18
+ },
+ "floor_h": 3,
+ "bay": 4,
+ "palette": {
+  "w": {
+   "block": "@wall"
+  },
+  "g": {
+   "block": "@glass",
+   "window": true,
+   "recess": false
+  }
+ },
+ "zones": [
+  {
+   "name": "各階",
+   "floors": "*",
+   "rows": [
+    "wwww",
+    "wggw",
+    "wwww"
+   ]
+  }
+ ],
+ "parapet": {
+  "h": 0
+ },
+ "roof": "@roof",
+ "roof_items": null,
+ "corner": "@wall",
+ "themes": {
+  "default": {
+   "wall": "minecraft:white_terracotta",
+   "glass": "minecraft:gray_stained_glass",
+   "roof": "minecraft:gray_concrete"
+  },
+  "beige": {
+   "wall": "minecraft:smooth_sandstone",
+   "glass": "minecraft:light_gray_stained_glass",
+   "roof": "minecraft:brown_concrete"
+  },
+  "dark": {
+   "wall": "minecraft:gray_terracotta",
+   "glass": "minecraft:gray_stained_glass",
+   "roof": "minecraft:black_concrete"
+  },
+  "white": {
+   "wall": "minecraft:white_concrete",
+   "glass": "minecraft:light_blue_stained_glass",
+   "roof": "minecraft:cyan_terracotta"
+  },
+  "gray": {
+   "wall": "minecraft:light_gray_concrete",
+   "glass": "minecraft:gray_stained_glass",
+   "roof": "minecraft:gray_concrete"
+  }
+ },
+ "interior": {
+  "lit_ratio": 0.3,
+  "lit": "minecraft:glowstone",
+  "dark": "minecraft:black_wool"
+ },
+ "theme_weights": {
+  "white": 3,
+  "default": 2,
+  "beige": 2,
+  "gray": 1.5,
+  "dark": 1
+ },
+ "area_weights": {
+  "bay": {
+   "white": 4,
+   "gray": 2,
+   "default": 1,
+   "beige": 1,
+   "dark": 0.5
+  }
+ }
+}

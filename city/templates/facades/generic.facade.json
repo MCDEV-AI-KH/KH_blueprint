@@ -1,0 +1,79 @@
+{
+ "facade": 1,
+ "meta": {
+  "id": "kh:facade/generic",
+  "name": "その他の建物（既定）",
+  "description": "用途が分からない建物の既定。窓の並ぶ壁。",
+  "authors": [
+   "Claude Code"
+  ],
+  "license": "CC0-1.0",
+  "origin": "original",
+  "minecraft": "26.1.2",
+  "created": "2026-12-08"
+ },
+ "match": {
+  "priority": 0
+ },
+ "floor_h": 4,
+ "bay": 4,
+ "palette": {
+  "w": {
+   "block": "@wall"
+  },
+  "g": {
+   "block": "@glass",
+   "window": true,
+   "recess": true
+  },
+  "B": {
+   "block": "@band"
+  }
+ },
+ "zones": [
+  {
+   "name": "各階",
+   "floors": "*",
+   "rows": [
+    "wwww",
+    "wggg",
+    "wggg",
+    "wwww"
+   ]
+  }
+ ],
+ "parapet": {
+  "h": 1,
+  "block": "@band"
+ },
+ "roof": "minecraft:gray_concrete",
+ "roof_items": "small",
+ "corner": "@wall",
+ "themes": {
+  "default": {
+   "wall": "minecraft:light_gray_concrete",
+   "glass": "minecraft:gray_stained_glass",
+   "band": "minecraft:gray_concrete"
+  },
+  "white": {
+   "wall": "minecraft:white_concrete",
+   "glass": "minecraft:light_blue_stained_glass",
+   "band": "minecraft:light_gray_concrete"
+  },
+  "sand": {
+   "wall": "minecraft:smooth_sandstone",
+   "glass": "minecraft:brown_stained_glass",
+   "band": "minecraft:cut_sandstone"
+  }
+ },
+ "interior": {
+  "lit_ratio": 0.35,
+  "lit": "minecraft:glowstone",
+  "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "white": 3,
+  "default": 2,
+  "sand": 1
+ }
+}

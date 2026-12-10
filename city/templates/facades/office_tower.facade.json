@@ -1,0 +1,163 @@
+{
+ "facade": 1,
+ "meta": {
+  "id": "kh:facade/office_tower",
+  "name": "超高層オフィス（ガラスのカーテンウォール）",
+  "description": "100m以上の業務・商業ビル。凹ませたガラスと縦のフィン、2層の石の基壇、機械室の頂部。",
+  "authors": [
+   "Claude Code"
+  ],
+  "license": "CC0-1.0",
+  "origin": "original",
+  "minecraft": "26.1.2",
+  "created": "2026-12-08"
+ },
+ "match": {
+  "usage": [
+   "401",
+   "402",
+   "403",
+   "404",
+   "421"
+  ],
+  "min_h": 100,
+  "priority": 30
+ },
+ "floor_h": 4,
+ "bay": 4,
+ "palette": {
+  "P": {
+   "block": "minecraft:smooth_quartz"
+  },
+  "M": {
+   "block": "@band"
+  },
+  "F": {
+   "block": "@fin"
+  },
+  "S": {
+   "block": "@spandrel"
+  },
+  "G": {
+   "block": "@glass",
+   "window": true,
+   "recess": true
+  },
+  "L": {
+   "block": "minecraft:polished_andesite"
+  },
+  "D": {
+   "block": "minecraft:black_stained_glass",
+   "recess": true
+  }
+ },
+ "zones": [
+  {
+   "name": "基壇",
+   "floors": 2,
+   "floor_h": 6,
+   "rows": [
+    "MMMM",
+    "PGGG",
+    "PGGG",
+    "PGGG",
+    "PGGG",
+    "PDDG"
+   ]
+  },
+  {
+   "name": "中層",
+   "floors": "*",
+   "rows": [
+    "SSSS",
+    "FGGG",
+    "FGGG",
+    "FGGG"
+   ]
+  },
+  {
+   "name": "頂部",
+   "floors": 2,
+   "from_top": true,
+   "rows": [
+    "MMMM",
+    "FLLL",
+    "FLLL",
+    "FLLL"
+   ]
+  }
+ ],
+ "parapet": {
+  "h": 2,
+  "block": "@band"
+ },
+ "roof": "minecraft:light_gray_concrete",
+ "roof_items": "hvac",
+ "corner": "@fin",
+ "themes": {
+  "default": {
+   "glass": "minecraft:light_blue_stained_glass",
+   "fin": "minecraft:light_gray_concrete",
+   "band": "minecraft:white_concrete",
+   "spandrel": "minecraft:gray_stained_glass"
+  },
+  "cyan": {
+   "glass": "minecraft:cyan_stained_glass",
+   "fin": "minecraft:white_concrete",
+   "band": "minecraft:light_gray_concrete",
+   "spandrel": "minecraft:cyan_terracotta"
+  },
+  "dark": {
+   "glass": "minecraft:gray_stained_glass",
+   "fin": "minecraft:gray_concrete",
+   "band": "minecraft:black_concrete",
+   "spandrel": "minecraft:black_stained_glass"
+  },
+  "silver": {
+   "glass": "minecraft:light_gray_stained_glass",
+   "fin": "minecraft:iron_block",
+   "band": "minecraft:smooth_stone",
+   "spandrel": "minecraft:light_gray_concrete"
+  },
+  "blue_grid": {
+   "glass": "minecraft:light_blue_stained_glass",
+   "fin": "minecraft:white_concrete",
+   "band": "minecraft:white_concrete",
+   "spandrel": "minecraft:light_blue_stained_glass",
+   "char:P": {
+    "block": "minecraft:polished_andesite"
+   },
+   "char:M": {
+    "block": "minecraft:polished_andesite"
+   }
+  }
+ },
+ "interior": {
+  "lit_ratio": 0.45,
+  "lit": "minecraft:sea_lantern",
+  "dark": "minecraft:black_concrete"
+ },
+ "theme_weights": {
+  "default": 3,
+  "silver": 2.5,
+  "dark": 1.5,
+  "cyan": 0.5,
+  "blue_grid": 2
+ },
+ "area_weights": {
+  "bay": {
+   "default": 3,
+   "silver": 3,
+   "dark": 1,
+   "cyan": 0.5,
+   "blue_grid": 2
+  },
+  "shiba": {
+   "blue_grid": 4,
+   "default": 2,
+   "silver": 1,
+   "dark": 1,
+   "cyan": 0.5
+  }
+ }
+}

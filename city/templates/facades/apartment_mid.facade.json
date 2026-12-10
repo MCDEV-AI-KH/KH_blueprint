@@ -1,0 +1,141 @@
+{
+ "facade": 1,
+ "meta": {
+  "id": "kh:facade/apartment_mid",
+  "name": "中層マンション",
+  "description": "60m未満の共同住宅・店舗併用共同住宅。腰壁の帯と窓、1階は店舗かエントランスのガラス。",
+  "authors": [
+   "Claude Code"
+  ],
+  "license": "CC0-1.0",
+  "origin": "original",
+  "minecraft": "26.1.2",
+  "created": "2026-12-08"
+ },
+ "match": {
+  "usage": [
+   "412",
+   "414",
+   "413"
+  ],
+  "max_h": 60,
+  "min_h": 10,
+  "priority": 20
+ },
+ "floor_h": 3,
+ "bay": 5,
+ "palette": {
+  "w": {
+   "block": "@wall"
+  },
+  "W": {
+   "block": "@rail"
+  },
+  "g": {
+   "block": "@glass",
+   "window": true,
+   "recess": true
+  },
+  "M": {
+   "block": "@band"
+  },
+  "G": {
+   "block": "minecraft:light_blue_stained_glass",
+   "window": true,
+   "recess": true
+  },
+  "P": {
+   "block": "@wall"
+  }
+ },
+ "zones": [
+  {
+   "name": "1階",
+   "floors": 1,
+   "floor_h": 4,
+   "rows": [
+    "MMMMM",
+    "GGGGP",
+    "GGGGP",
+    "GGGGP"
+   ]
+  },
+  {
+   "name": "住戸階",
+   "floors": "*",
+   "rows": [
+    "wgggw",
+    "wgggw",
+    "WWWWW"
+   ]
+  }
+ ],
+ "parapet": {
+  "h": 1,
+  "block": "@band"
+ },
+ "roof": "minecraft:gray_concrete",
+ "roof_items": "small",
+ "corner": "@wall",
+ "themes": {
+  "default": {
+   "wall": "minecraft:smooth_sandstone",
+   "rail": "minecraft:white_concrete",
+   "glass": "minecraft:gray_stained_glass",
+   "band": "minecraft:brown_concrete"
+  },
+  "white": {
+   "wall": "minecraft:white_concrete",
+   "rail": "minecraft:light_gray_concrete",
+   "glass": "minecraft:light_gray_stained_glass",
+   "band": "minecraft:gray_concrete"
+  },
+  "tile": {
+   "wall": "minecraft:bricks",
+   "rail": "minecraft:white_terracotta",
+   "glass": "minecraft:gray_stained_glass",
+   "band": "minecraft:dark_oak_planks"
+  },
+  "gray": {
+   "wall": "minecraft:light_gray_concrete",
+   "rail": "minecraft:white_concrete",
+   "glass": "minecraft:cyan_stained_glass",
+   "band": "minecraft:gray_concrete"
+  },
+  "charcoal": {
+   "wall": "minecraft:gray_concrete",
+   "rail": "minecraft:light_gray_concrete",
+   "glass": "minecraft:black_stained_glass",
+   "band": "minecraft:black_concrete"
+  },
+  "blue_glass": {
+   "wall": "minecraft:white_concrete",
+   "rail": "minecraft:white_concrete",
+   "glass": "minecraft:light_blue_stained_glass",
+   "band": "minecraft:light_gray_concrete"
+  }
+ },
+ "interior": {
+  "lit_ratio": 0.3,
+  "lit": "minecraft:glowstone",
+  "dark": "minecraft:black_wool"
+ },
+ "theme_weights": {
+  "white": 5,
+  "default": 2,
+  "gray": 1.5,
+  "charcoal": 1.5,
+  "tile": 1,
+  "blue_glass": 1
+ },
+ "area_weights": {
+  "bay": {
+   "white": 5,
+   "blue_glass": 3,
+   "gray": 2,
+   "charcoal": 1,
+   "default": 0.5,
+   "tile": 0
+  }
+ }
+}
